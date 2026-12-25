@@ -1,0 +1,68 @@
+<div>
+  
+  <h1 [ngClass]="{mobDisplay:isShow}">
+{{userName}}
+</h1>
+  <h1>{{userName|reverse}}</h1>
+    <form class="example-form" [formGroup]="studentData">
+        <h1>Student Data</h1>
+  <mat-form-field class="example-full-width">
+    <mat-label>Name</mat-label>
+    <input matInput placeholder="NAme" formControlName="name">
+    <div>
+      <mat-error *ngIf="studentData.get('name')?.hasError('required')">Name is required</mat-error>
+      <mat-error *ngIf="studentData.get('name')?.hasError('onlyAlpha')">Only alphabets allowed</mat-error>
+    </div>
+  </mat-form-field>
+
+  <mat-form-field class="example-full-width">
+    <mat-label>Age</mat-label>
+    <textarea matInput placeholder="Age" formControlName="age"></textarea>
+  </mat-form-field>
+
+
+  <mat-form-field class="example-full-width">
+    <mat-label>Email</mat-label>
+    <textarea matInput placeholder="email" formControlName="email"></textarea>
+  </mat-form-field>
+ <mat-form-field class="example-full-width">
+    <mat-label>ID Proof</mat-label>
+    <textarea matInput placeholder="idProf" formControlName="idProf"></textarea>
+  </mat-form-field>
+<div formGroupName="address">
+<mat-form-field class="example-full-width">
+    <mat-label>City</mat-label>
+    <textarea matInput placeholder="city" formControlName="city"></textarea>
+  </mat-form-field>
+
+  <mat-form-field class="example-full-width">
+    <mat-label>State</mat-label>
+    <textarea matInput placeholder="state" formControlName="state"></textarea>
+  </mat-form-field>
+
+  <mat-form-field class="example-full-width">
+    <mat-label>Country</mat-label>
+    <textarea matInput placeholder="country" formControlName="country"></textarea>
+  </mat-form-field>
+
+  <mat-form-field class="example-full-width">
+    <mat-label>PinCode</mat-label>
+    <textarea matInput placeholder="pincode" formControlName="pincode"></textarea>
+  </mat-form-field>
+</div>
+
+<div formArrayName="skills">
+
+<h3>Skills</h3>
+      <button type="button" mat-raised-button color="primary" (click)="addSkills()">+ Add Skill</button>
+
+      <div *ngFor="let skill of skils.controls; let i = index" style="margin-top: 10px;">
+        <mat-form-field class="example-full-width">
+          <mat-label>Skill {{ i + 1 }}</mat-label>
+          <input matInput [formControlName]="i" placeholder="Enter skill">
+        </mat-form-field>
+        <button type="button" mat-icon-button color="warn" (click)="removeSkill(i)">Delete</button>
+      </div>
+</div>
+</form>
+</div>

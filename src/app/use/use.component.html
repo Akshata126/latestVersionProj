@@ -1,0 +1,24 @@
+<p>use works!</p>
+<p>{{userParentData()?.name}}</p>
+
+<!-- <div>
+    <button (click)="onShowData()">Click</button>
+    @if(isShow){
+        <p>{{ empNewData.id }}</p>
+<p>{{ empNewData.name }}</p>
+<p>{{ empNewData.company }}</p>
+<p>{{ empNewData.salary }}</p>
+<p>{{ empNewData.empDesign }}</p>
+    }
+  
+</div> -->
+
+
+<div>
+    <button type="submit" (click)="showDBData()">
+     Display Data
+    </button>
+</div>
+
+
+<input [value]="newName()" (input)="newName.set($any($event.target).value)">

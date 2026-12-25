@@ -1,0 +1,48 @@
+<div class="container">
+    <form [formGroup]="studentData" (ngSubmit)="onSubmit()">
+        <div>
+        <label for="#fname">First Name : </label>
+        <input type="text" formControlName="fname" id="fname">
+        </div>
+         <div>
+        <label for="#lname">Last Name : </label>
+        <input type="text" formControlName="lname" id="lname">
+        </div>
+       
+        
+          <div>
+        <label for="#age">Age : </label>
+        <input type="text" formControlName="age" id="age">
+        </div>
+          <div>
+        <label for="#mobNo">Mobile Number : </label>
+        <input type="number" formControlName="mobNo" id="mobNo">
+        </div>
+
+         <div>
+        <label for="#email">Email : </label>
+        <input type="text" formControlName="email" id="email">
+        </div>
+
+         <div>
+        <label for="#company">Company : </label>
+        <input type="text" formControlName="company" id="company">
+        </div>
+
+          <div formArrayName="skills">
+       <h5> Skill </h5>
+       <button (click)="addSkill()">Add Skill</button>
+        @for(skill of skills.controls;track $index;let index=$index){
+      <label for="#skill"> Skills {{index}}: </label>
+       <input type="text"  [formControlName]="$index" id="skill">
+        }
+        </div>
+
+        <div>
+            <button type="submit">Save</button>
+            <button type="submit">cancle</button>
+
+        </div>
+    </form>
+
+</div>

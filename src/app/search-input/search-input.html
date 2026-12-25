@@ -1,0 +1,16 @@
+<form [formGroup]="searchForm">
+    <input type="text" placeholder="Search..." formControlName="searchTerm" (click)="getUserData()" />
+
+    <h2>{{showVal}}</h2>
+
+    <div formArrayName="skills" >
+        <div *ngFor="let skill of skills.controls ; let i = index">
+        <label>Skills</label>
+        <input type="text" [formControlName]='i'/>
+        <button type="button" (click)="removeSkill(i)">Remove</button>
+        </div>
+    
+    </div>
+<button type="button" (click)="addSkills()">Add Skill</button>
+</form>
+<button type="submit" (click)="showInfor()">Show Information</button>
